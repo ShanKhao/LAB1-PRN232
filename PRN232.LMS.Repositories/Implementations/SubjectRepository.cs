@@ -1,0 +1,14 @@
+using Microsoft.EntityFrameworkCore;
+using PRN232.LMS.Repositories.Data;
+using PRN232.LMS.Repositories.Entities;
+using PRN232.LMS.Repositories.Interfaces;
+
+namespace PRN232.LMS.Repositories.Implementations;
+
+public class SubjectRepository : GenericRepository<Subject>, ISubjectRepository
+{
+    public SubjectRepository(LmsDbContext context) : base(context) { }
+
+    public IQueryable<Subject> GetQueryable()
+        => _dbSet.AsNoTracking();
+}

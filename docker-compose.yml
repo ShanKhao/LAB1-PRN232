@@ -1,0 +1,36 @@
+services:
+  lms-db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: PRN232_LMS_SQL
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=StrongPassword123!
+    ports:
+      - "1433:1433"
+    volumes:
+      - lms-db-data:/var/opt/mssql
+    networks:
+      - lms-network
+    restart: unless-stopped
+
+  lms-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: PRN232_LMS_API
+    ports:
+      - "5000:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    depends_on:
+      - lms-db
+    networks:
+      - lms-network
+    restart: unless-stopped
+
+volumes:
+  lms-db-data:
+
+networks:
+  lms-network:
+    driver: bridge

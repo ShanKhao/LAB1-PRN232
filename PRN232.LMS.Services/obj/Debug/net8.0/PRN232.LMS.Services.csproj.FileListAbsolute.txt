@@ -1,0 +1,15 @@
+C:\Users\shank\Desktop\LAB1\PRN232.LMS.Services\bin\Debug\net8.0\PRN232.LMS.Services.deps.json
+C:\Users\shank\Desktop\LAB1\PRN232.LMS.Services\bin\Debug\net8.0\PRN232.LMS.Services.dll
+C:\Users\shank\Desktop\LAB1\PRN232.LMS.Services\bin\Debug\net8.0\PRN232.LMS.Services.pdb
+C:\Users\shank\Desktop\LAB1\PRN232.LMS.Services\bin\Debug\net8.0\PRN232.LMS.Repositories.dll
+C:\Users\shank\Desktop\LAB1\PRN232.LMS.Services\bin\Debug\net8.0\PRN232.LMS.Repositories.pdb
+C:\Users\shank\Desktop\LAB1\PRN232.LMS.Services\obj\Debug\net8.0\PRN232.LMS.Services.csproj.AssemblyReference.cache
+C:\Users\shank\Desktop\LAB1\PRN232.LMS.Services\obj\Debug\net8.0\PRN232.LMS.Services.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\shank\Desktop\LAB1\PRN232.LMS.Services\obj\Debug\net8.0\PRN232.LMS.Services.AssemblyInfoInputs.cache
+C:\Users\shank\Desktop\LAB1\PRN232.LMS.Services\obj\Debug\net8.0\PRN232.LMS.Services.AssemblyInfo.cs
+C:\Users\shank\Desktop\LAB1\PRN232.LMS.Services\obj\Debug\net8.0\PRN232.LMS.Services.csproj.CoreCompileInputs.cache
+C:\Users\shank\Desktop\LAB1\PRN232.LMS.Services\obj\Debug\net8.0\PRN232.L.1922E645.Up2Date
+C:\Users\shank\Desktop\LAB1\PRN232.LMS.Services\obj\Debug\net8.0\PRN232.LMS.Services.dll
+C:\Users\shank\Desktop\LAB1\PRN232.LMS.Services\obj\Debug\net8.0\refint\PRN232.LMS.Services.dll
+C:\Users\shank\Desktop\LAB1\PRN232.LMS.Services\obj\Debug\net8.0\PRN232.LMS.Services.pdb
+C:\Users\shank\Desktop\LAB1\PRN232.LMS.Services\obj\Debug\net8.0\ref\PRN232.LMS.Services.dll

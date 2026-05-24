@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>PRN232.LMS.API</name>
+    </assembly>
+    <members>
+        <member name="T:PRN232.LMS.API.Controllers.CoursesController">
+            <summary>Manages course resources.</summary>
+        </member>
+        <member name="M:PRN232.LMS.API.Controllers.CoursesController.GetCourses(PRN232.LMS.Services.RequestModels.CourseQueryRequest)">
+            <summary>Get a paginated list of courses. Use expand=semester to include semester info.</summary>
+        </member>
+        <member name="M:PRN232.LMS.API.Controllers.CoursesController.GetCourse(System.Int32)">
+            <summary>Get a course by ID including semester and enrollment details.</summary>
+        </member>
+        <member name="T:PRN232.LMS.API.Controllers.EnrollmentsController">
+            <summary>
+            Manages enrollment resources.
+            </summary>
+        </member>
+        <member name="M:PRN232.LMS.API.Controllers.EnrollmentsController.GetEnrollments(PRN232.LMS.Services.RequestModels.EnrollmentQueryRequest)">
+            <summary>
+            Get a paginated list of enrollments.
+            Supports: search, sort, page, pageSize, fields, expand (student, course).
+            </summary>
+            <example>GET /api/enrollments?search=active&amp;sort=-enrollDate&amp;page=1&amp;pageSize=20&amp;fields=enrollmentId,status&amp;expand=student,course</example>
+        </member>
+        <member name="M:PRN232.LMS.API.Controllers.EnrollmentsController.GetEnrollment(System.Int32)">
+            <summary>Get an enrollment by ID including student and course details.</summary>
+            <param name="id">Enrollment ID</param>
+        </member>
+        <member name="M:PRN232.LMS.API.Controllers.EnrollmentsController.CreateEnrollment(PRN232.LMS.Services.RequestModels.EnrollmentCreateRequest)">
+            <summary>Create a new enrollment.</summary>
+            <param name="request">Enrollment creation data</param>
+        </member>
+        <member name="T:PRN232.LMS.API.Controllers.SemestersController">
+            <summary>Manages semester resources.</summary>
+        </member>
+        <member name="M:PRN232.LMS.API.Controllers.SemestersController.GetSemesters(PRN232.LMS.Services.RequestModels.SemesterQueryRequest)">
+            <summary>Get a paginated list of semesters. Use expand=courses to include courses.</summary>
+        </member>
+        <member name="M:PRN232.LMS.API.Controllers.SemestersController.GetSemester(System.Int32)">
+            <summary>Get a semester by ID including its courses.</summary>
+        </member>
+        <member name="T:PRN232.LMS.API.Controllers.StudentsController">
+            <summary>
+            Manages student resources.
+            </summary>
+        </member>
+        <member name="M:PRN232.LMS.API.Controllers.StudentsController.GetStudents(PRN232.LMS.Services.RequestModels.StudentQueryRequest)">
+            <summary>Get a paginated list of students with search, sort, and field selection.</summary>
+            <param name="request">Query parameters: search, sort, page, pageSize, fields</param>
+        </member>
+        <member name="M:PRN232.LMS.API.Controllers.StudentsController.GetStudent(System.Int32)">
+            <summary>Get a student by ID including their enrollment history.</summary>
+            <param name="id">Student ID</param>
+        </member>
+        <member name="M:PRN232.LMS.API.Controllers.StudentsController.CreateStudent(PRN232.LMS.Services.RequestModels.StudentCreateRequest)">
+            <summary>Create a new student.</summary>
+            <param name="request">Student creation data</param>
+        </member>
+        <member name="T:PRN232.LMS.API.Controllers.SubjectsController">
+            <summary>Manages subject resources.</summary>
+        </member>
+        <member name="M:PRN232.LMS.API.Controllers.SubjectsController.GetSubjects(PRN232.LMS.Services.RequestModels.SubjectQueryRequest)">
+            <summary>Get a paginated list of subjects with search and sort support.</summary>
+        </member>
+        <member name="M:PRN232.LMS.API.Controllers.SubjectsController.GetSubject(System.Int32)">
+            <summary>Get a subject by ID.</summary>
+        </member>
+    </members>
+</doc>
