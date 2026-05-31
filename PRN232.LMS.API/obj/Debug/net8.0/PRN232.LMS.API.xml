@@ -4,14 +4,50 @@
         <name>PRN232.LMS.API</name>
     </assembly>
     <members>
+        <member name="T:PRN232.LMS.API.Controllers.AuthController">
+            <summary>
+            Authentication controller — login, refresh token, revoke token.
+            </summary>
+        </member>
+        <member name="M:PRN232.LMS.API.Controllers.AuthController.Login(PRN232.LMS.Services.RequestModels.LoginRequest)">
+            <summary>Login with username and password to receive JWT tokens.</summary>
+            <param name="request">Login credentials</param>
+        </member>
+        <member name="M:PRN232.LMS.API.Controllers.AuthController.RefreshToken(PRN232.LMS.Services.RequestModels.RefreshTokenRequest)">
+            <summary>Exchange a valid refresh token for a new access token and refresh token pair.</summary>
+            <param name="request">Refresh token</param>
+        </member>
+        <member name="M:PRN232.LMS.API.Controllers.AuthController.RevokeToken(PRN232.LMS.Services.RequestModels.RevokeTokenRequest)">
+            <summary>Revoke a refresh token (logout).</summary>
+            <param name="request">Refresh token to revoke</param>
+        </member>
         <member name="T:PRN232.LMS.API.Controllers.CoursesController">
-            <summary>Manages course resources.</summary>
+            <summary>
+            Manages course resources.
+            </summary>
         </member>
         <member name="M:PRN232.LMS.API.Controllers.CoursesController.GetCourses(PRN232.LMS.Services.RequestModels.CourseQueryRequest)">
-            <summary>Get a paginated list of courses. Use expand=semester to include semester info.</summary>
+            <summary>Get a paginated list of courses with optional semester expansion.</summary>
         </member>
         <member name="M:PRN232.LMS.API.Controllers.CoursesController.GetCourse(System.Int32)">
-            <summary>Get a course by ID including semester and enrollment details.</summary>
+            <summary>Get a course by ID with semester and enrollment details.</summary>
+            <param name="id">Course ID</param>
+        </member>
+        <member name="M:PRN232.LMS.API.Controllers.CoursesController.GetCourseStudents(System.Int32)">
+            <summary>Get students enrolled in a specific course (nested resource route).</summary>
+            <param name="courseId">Course ID</param>
+        </member>
+        <member name="M:PRN232.LMS.API.Controllers.CoursesController.CreateCourse(PRN232.LMS.Services.RequestModels.CourseCreateRequest)">
+            <summary>Create a new course. Requires authentication.</summary>
+        </member>
+        <member name="M:PRN232.LMS.API.Controllers.CoursesController.UpdateCourse(System.Int32,PRN232.LMS.Services.RequestModels.CourseUpdateRequest)">
+            <summary>Update an existing course. Requires authentication.</summary>
+            <param name="id">Course ID</param>
+            <param name="request">Course update data</param>
+        </member>
+        <member name="M:PRN232.LMS.API.Controllers.CoursesController.DeleteCourse(System.Int32)">
+            <summary>Delete a course. Requires Admin role.</summary>
+            <param name="id">Course ID</param>
         </member>
         <member name="T:PRN232.LMS.API.Controllers.EnrollmentsController">
             <summary>
@@ -23,24 +59,47 @@
             Get a paginated list of enrollments.
             Supports: search, sort, page, pageSize, fields, expand (student, course).
             </summary>
-            <example>GET /api/enrollments?search=active&amp;sort=-enrollDate&amp;page=1&amp;pageSize=20&amp;fields=enrollmentId,status&amp;expand=student,course</example>
         </member>
         <member name="M:PRN232.LMS.API.Controllers.EnrollmentsController.GetEnrollment(System.Int32)">
             <summary>Get an enrollment by ID including student and course details.</summary>
             <param name="id">Enrollment ID</param>
         </member>
         <member name="M:PRN232.LMS.API.Controllers.EnrollmentsController.CreateEnrollment(PRN232.LMS.Services.RequestModels.EnrollmentCreateRequest)">
-            <summary>Create a new enrollment.</summary>
+            <summary>Create a new enrollment. Requires authentication.</summary>
             <param name="request">Enrollment creation data</param>
         </member>
+        <member name="M:PRN232.LMS.API.Controllers.EnrollmentsController.UpdateEnrollment(System.Int32,PRN232.LMS.Services.RequestModels.EnrollmentUpdateRequest)">
+            <summary>Update an existing enrollment. Requires authentication.</summary>
+            <param name="id">Enrollment ID</param>
+            <param name="request">Enrollment update data</param>
+        </member>
+        <member name="M:PRN232.LMS.API.Controllers.EnrollmentsController.DeleteEnrollment(System.Int32)">
+            <summary>Delete an enrollment. Requires Admin role.</summary>
+            <param name="id">Enrollment ID</param>
+        </member>
         <member name="T:PRN232.LMS.API.Controllers.SemestersController">
-            <summary>Manages semester resources.</summary>
+            <summary>
+            Manages semester resources.
+            </summary>
         </member>
         <member name="M:PRN232.LMS.API.Controllers.SemestersController.GetSemesters(PRN232.LMS.Services.RequestModels.SemesterQueryRequest)">
-            <summary>Get a paginated list of semesters. Use expand=courses to include courses.</summary>
+            <summary>Get a paginated list of semesters.</summary>
         </member>
         <member name="M:PRN232.LMS.API.Controllers.SemestersController.GetSemester(System.Int32)">
-            <summary>Get a semester by ID including its courses.</summary>
+            <summary>Get a semester by ID with its courses.</summary>
+            <param name="id">Semester ID</param>
+        </member>
+        <member name="M:PRN232.LMS.API.Controllers.SemestersController.CreateSemester(PRN232.LMS.Services.RequestModels.SemesterCreateRequest)">
+            <summary>Create a new semester. Requires authentication.</summary>
+        </member>
+        <member name="M:PRN232.LMS.API.Controllers.SemestersController.UpdateSemester(System.Int32,PRN232.LMS.Services.RequestModels.SemesterUpdateRequest)">
+            <summary>Update an existing semester. Requires authentication.</summary>
+            <param name="id">Semester ID</param>
+            <param name="request">Semester update data</param>
+        </member>
+        <member name="M:PRN232.LMS.API.Controllers.SemestersController.DeleteSemester(System.Int32)">
+            <summary>Delete a semester. Requires Admin role.</summary>
+            <param name="id">Semester ID</param>
         </member>
         <member name="T:PRN232.LMS.API.Controllers.StudentsController">
             <summary>
@@ -55,18 +114,53 @@
             <summary>Get a student by ID including their enrollment history.</summary>
             <param name="id">Student ID</param>
         </member>
-        <member name="M:PRN232.LMS.API.Controllers.StudentsController.CreateStudent(PRN232.LMS.Services.RequestModels.StudentCreateRequest)">
-            <summary>Create a new student.</summary>
+        <member name="M:PRN232.LMS.API.Controllers.StudentsController.CreateStudent(PRN232.LMS.Services.RequestModels.StudentCreateRequest,System.String)">
+            <summary>Create a new student. Requires authentication.</summary>
             <param name="request">Student creation data</param>
+            <param name="xRequestId">Optional request trace ID</param>
+        </member>
+        <member name="M:PRN232.LMS.API.Controllers.StudentsController.UpdateStudent(System.Int32,PRN232.LMS.Services.RequestModels.StudentUpdateRequest)">
+            <summary>Update an existing student. Requires authentication.</summary>
+            <param name="id">Student ID</param>
+            <param name="request">Student update data</param>
+        </member>
+        <member name="M:PRN232.LMS.API.Controllers.StudentsController.DeleteStudent(System.Int32)">
+            <summary>Delete a student. Requires Admin role.</summary>
+            <param name="id">Student ID</param>
         </member>
         <member name="T:PRN232.LMS.API.Controllers.SubjectsController">
-            <summary>Manages subject resources.</summary>
+            <summary>
+            Manages subject resources.
+            </summary>
         </member>
         <member name="M:PRN232.LMS.API.Controllers.SubjectsController.GetSubjects(PRN232.LMS.Services.RequestModels.SubjectQueryRequest)">
-            <summary>Get a paginated list of subjects with search and sort support.</summary>
+            <summary>Get a paginated list of subjects.</summary>
         </member>
         <member name="M:PRN232.LMS.API.Controllers.SubjectsController.GetSubject(System.Int32)">
             <summary>Get a subject by ID.</summary>
+            <param name="id">Subject ID</param>
+        </member>
+        <member name="M:PRN232.LMS.API.Controllers.SubjectsController.CreateSubject(PRN232.LMS.Services.RequestModels.SubjectCreateRequest)">
+            <summary>Create a new subject. Requires authentication.</summary>
+        </member>
+        <member name="M:PRN232.LMS.API.Controllers.SubjectsController.UpdateSubject(System.Int32,PRN232.LMS.Services.RequestModels.SubjectUpdateRequest)">
+            <summary>Update an existing subject. Requires authentication.</summary>
+            <param name="id">Subject ID</param>
+            <param name="request">Subject update data</param>
+        </member>
+        <member name="M:PRN232.LMS.API.Controllers.SubjectsController.DeleteSubject(System.Int32)">
+            <summary>Delete a subject. Requires Admin role.</summary>
+            <param name="id">Subject ID</param>
+        </member>
+        <member name="T:PRN232.LMS.API.Middleware.ExceptionHandlingMiddleware">
+            <summary>
+            Global exception handling middleware — catches unhandled exceptions and returns consistent JSON error.
+            </summary>
+        </member>
+        <member name="T:PRN232.LMS.API.Middleware.RequestLoggingMiddleware">
+            <summary>
+            Request logging middleware — logs method, path, execution time, and status code.
+            </summary>
         </member>
     </members>
 </doc>

@@ -112,6 +112,44 @@ public class StudentService : IStudentService
         };
     }
 
+    public async Task<StudentResponse> UpdateAsync(int id, StudentUpdateRequest request)
+    {
+        var entity = await _repo.GetByIdAsync(id);
+        if (entity is null)
+            throw new InvalidOperationException($"Student with ID {id} not found.");
+
+        // Validate email uniqueness if email has changed
+        if (!string.Equals(entity.Email, request.Email, StringComparison.OrdinalIgnoreCase))
+        {
+            var existing = _repo.GetQueryable().FirstOrDefault(s => s.Email == request.Email);
+            if (existing is not null)
+                throw new InvalidOperationException($"Email '{request.Email}' is already registered.");
+        }
+
+        entity.FullName = request.FullName;
+        entity.Email = request.Email;
+        entity.DateOfBirth = request.DateOfBirth;
+
+        var updated = await _repo.UpdateAsync(entity);
+        return new StudentResponse
+        {
+            StudentId   = updated.StudentId,
+            FullName    = updated.FullName,
+            Email       = updated.Email,
+            DateOfBirth = updated.DateOfBirth,
+            Age         = DateTime.UtcNow.Year - updated.DateOfBirth.Year
+        };
+    }
+
+    public async Task DeleteAsync(int id)
+    {
+        var entity = await _repo.GetByIdAsync(id);
+        if (entity is null)
+            throw new InvalidOperationException($"Student with ID {id} not found.");
+
+        await _repo.DeleteAsync(id);
+    }
+
     // ─── Private Mapping ──────────────────────────────────────────────────────
 
     private static StudentResponse MapToResponse(Student s, StudentQueryRequest request)

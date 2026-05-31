@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\shank\\Desktop\\LAB1\\PRN232.LMS.Services\\PRN232.LMS.Services.csproj": {}
+    "C:\\Users\\shank\\Desktop\\LAB2-PRN232\\PRN232.LMS.Services\\PRN232.LMS.Services.csproj": {}
   },
   "projects": {
-    "C:\\Users\\shank\\Desktop\\LAB1\\PRN232.LMS.Repositories\\PRN232.LMS.Repositories.csproj": {
+    "C:\\Users\\shank\\Desktop\\LAB2-PRN232\\PRN232.LMS.Repositories\\PRN232.LMS.Repositories.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\shank\\Desktop\\LAB1\\PRN232.LMS.Repositories\\PRN232.LMS.Repositories.csproj",
+        "projectUniqueName": "C:\\Users\\shank\\Desktop\\LAB2-PRN232\\PRN232.LMS.Repositories\\PRN232.LMS.Repositories.csproj",
         "projectName": "PRN232.LMS.Repositories",
-        "projectPath": "C:\\Users\\shank\\Desktop\\LAB1\\PRN232.LMS.Repositories\\PRN232.LMS.Repositories.csproj",
+        "projectPath": "C:\\Users\\shank\\Desktop\\LAB2-PRN232\\PRN232.LMS.Repositories\\PRN232.LMS.Repositories.csproj",
         "packagesPath": "C:\\Users\\shank\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\shank\\Desktop\\LAB1\\PRN232.LMS.Repositories\\obj\\",
+        "outputPath": "C:\\Users\\shank\\Desktop\\LAB2-PRN232\\PRN232.LMS.Repositories\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -50,6 +50,10 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "dependencies": {
+            "BCrypt.Net-Next": {
+              "target": "Package",
+              "version": "[4.0.3, )"
+            },
             "Microsoft.EntityFrameworkCore.Design": {
               "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
               "suppressParent": "All",
@@ -81,14 +85,14 @@
         }
       }
     },
-    "C:\\Users\\shank\\Desktop\\LAB1\\PRN232.LMS.Services\\PRN232.LMS.Services.csproj": {
+    "C:\\Users\\shank\\Desktop\\LAB2-PRN232\\PRN232.LMS.Services\\PRN232.LMS.Services.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\shank\\Desktop\\LAB1\\PRN232.LMS.Services\\PRN232.LMS.Services.csproj",
+        "projectUniqueName": "C:\\Users\\shank\\Desktop\\LAB2-PRN232\\PRN232.LMS.Services\\PRN232.LMS.Services.csproj",
         "projectName": "PRN232.LMS.Services",
-        "projectPath": "C:\\Users\\shank\\Desktop\\LAB1\\PRN232.LMS.Services\\PRN232.LMS.Services.csproj",
+        "projectPath": "C:\\Users\\shank\\Desktop\\LAB2-PRN232\\PRN232.LMS.Services\\PRN232.LMS.Services.csproj",
         "packagesPath": "C:\\Users\\shank\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\shank\\Desktop\\LAB1\\PRN232.LMS.Services\\obj\\",
+        "outputPath": "C:\\Users\\shank\\Desktop\\LAB2-PRN232\\PRN232.LMS.Services\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -109,8 +113,8 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\shank\\Desktop\\LAB1\\PRN232.LMS.Repositories\\PRN232.LMS.Repositories.csproj": {
-                "projectPath": "C:\\Users\\shank\\Desktop\\LAB1\\PRN232.LMS.Repositories\\PRN232.LMS.Repositories.csproj"
+              "C:\\Users\\shank\\Desktop\\LAB2-PRN232\\PRN232.LMS.Repositories\\PRN232.LMS.Repositories.csproj": {
+                "projectPath": "C:\\Users\\shank\\Desktop\\LAB2-PRN232\\PRN232.LMS.Repositories\\PRN232.LMS.Repositories.csproj"
               }
             }
           }
@@ -130,6 +134,12 @@
       "frameworks": {
         "net8.0": {
           "targetAlias": "net8.0",
+          "dependencies": {
+            "FluentValidation": {
+              "target": "Package",
+              "version": "[11.9.0, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",

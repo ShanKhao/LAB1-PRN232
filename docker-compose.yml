@@ -22,6 +22,12 @@ services:
       - "5000:8080"
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=lms-db;Database=LmsDb;User Id=sa;Password=StrongPassword123!;TrustServerCertificate=True
+      - JWT__SecretKey=PRN232-LMS-SuperSecretKey-2024-DoNotShareThis!AtLeast32Chars
+      - JWT__Issuer=PRN232-LMS-API
+      - JWT__Audience=PRN232-LMS-Client
+      - JWT__ExpiryMinutes=60
+      - JWT__RefreshTokenExpiryDays=7
     depends_on:
       - lms-db
     networks:

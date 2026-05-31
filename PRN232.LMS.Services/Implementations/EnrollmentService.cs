@@ -105,6 +105,52 @@ public class EnrollmentService : IEnrollmentService
         };
     }
 
+    public async Task<EnrollmentResponse> UpdateAsync(int id, EnrollmentUpdateRequest request)
+    {
+        var entity = await _repo.GetByIdAsync(id);
+        if (entity is null)
+            throw new InvalidOperationException($"Enrollment with ID {id} not found.");
+
+        // Validate student and course exist
+        var student = await _studentRepo.GetByIdAsync(request.StudentId)
+            ?? throw new InvalidOperationException($"Student with ID {request.StudentId} not found.");
+        var course = await _courseRepo.GetByIdAsync(request.CourseId)
+            ?? throw new InvalidOperationException($"Course with ID {request.CourseId} not found.");
+
+        // Validate uniqueness of (StudentId, CourseId) pair if changing either
+        if (entity.StudentId != request.StudentId || entity.CourseId != request.CourseId)
+        {
+            var duplicate = _repo.GetQueryable()
+                .FirstOrDefault(e => e.StudentId == request.StudentId && e.CourseId == request.CourseId);
+            if (duplicate is not null)
+                throw new InvalidOperationException("Student is already enrolled in this course.");
+        }
+
+        entity.StudentId = request.StudentId;
+        entity.CourseId  = request.CourseId;
+        entity.EnrollDate = request.EnrollDate;
+        entity.Status    = request.Status;
+
+        var updated = await _repo.UpdateAsync(entity);
+        return new EnrollmentResponse
+        {
+            EnrollmentId = updated.EnrollmentId,
+            StudentId    = updated.StudentId,
+            CourseId     = updated.CourseId,
+            EnrollDate   = updated.EnrollDate,
+            Status       = updated.Status
+        };
+    }
+
+    public async Task DeleteAsync(int id)
+    {
+        var entity = await _repo.GetByIdAsync(id);
+        if (entity is null)
+            throw new InvalidOperationException($"Enrollment with ID {id} not found.");
+
+        await _repo.DeleteAsync(id);
+    }
+
     // ─── Mapping ──────────────────────────────────────────────────────────────
 
     private static EnrollmentResponse MapToResponse(
